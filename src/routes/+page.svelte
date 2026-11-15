@@ -127,7 +127,7 @@
   header { text-align: center; }
   .eyebrow {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 0.90rem;
   font-weight: 700;
   letter-spacing: 0.3em;
   margin-bottom: 14px;
@@ -161,7 +161,7 @@
 
   .choices { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; }
 
-  /* Per-card palette, from the shared tokens in app.css */
+  /* Per-card palette from app.css*/
   .anime {
     --accent: var(--blue);
     --soft: var(--blue-soft);
