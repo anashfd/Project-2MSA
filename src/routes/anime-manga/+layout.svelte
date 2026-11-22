@@ -1,5 +1,6 @@
 <script lang="ts">
   import SectionShell from '$lib/components/SectionShell.svelte';
+  import '@fontsource-variable/plus-jakarta-sans/wght.css';
   let { children } = $props();
 
   // CUSTOM ICONS: put files in static/icons/ and set img, e.g. img: '/icons/anime.svg'
@@ -16,8 +17,7 @@
     {
       label: 'Discover',
       items: [
-        { href: '/anime-manga/search', label: 'Search', icon: 'search' as const },
-        { href: '/anime-manga/schedule', label: 'Schedule', icon: 'schedule' as const }
+        { href: '/anime-manga/search', label: 'Search', icon: 'search' as const }
       ]
     },
     {

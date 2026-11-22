@@ -42,7 +42,7 @@ export const SEARCH_MEDIA = `
     $search: String, $type: MediaType, $page: Int, $perPage: Int, $sort: [MediaSort],
     $isAdult: Boolean, $country: CountryCode, $status: MediaStatus, $statusNot: MediaStatus,
     $formatNot: MediaFormat, $startAfter: FuzzyDateInt, $season: MediaSeason, $seasonYear: Int,
-    $genre: String, $startLike: String
+    $genre: String, $genreNotIn: [String], $startLike: String
   ) {
     Page(page: $page, perPage: $perPage) {
       pageInfo { total currentPage hasNextPage }
@@ -50,7 +50,7 @@ export const SEARCH_MEDIA = `
         search: $search, type: $type, sort: $sort, isAdult: $isAdult, countryOfOrigin: $country,
         status: $status, status_not: $statusNot, format_not: $formatNot,
         startDate_greater: $startAfter, season: $season, seasonYear: $seasonYear,
-        genre: $genre, startDate_like: $startLike
+        genre: $genre, genre_not_in: $genreNotIn, startDate_like: $startLike
       ) {
         ${LIST_FIELDS}
       }

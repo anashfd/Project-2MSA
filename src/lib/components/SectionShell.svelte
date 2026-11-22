@@ -102,13 +102,14 @@
   .shell {
     display: flex;
     min-height: 100vh;
-    background: radial-gradient(900px 420px at 90% -5%, var(--tint), transparent 65%);
+    background: none;
   }
 
   aside {
     width: 240px;
     flex-shrink: 0;
-    background: var(--surface);
+   background: rgba(10, 16, 32, 0.72);
+    backdrop-filter: blur(14px);
     border-right: 1px solid var(--border);
     padding: 20px 14px;
     position: sticky;

@@ -1,15 +1,31 @@
 <script lang="ts">
-  let { eyebrow, title, count }: { eyebrow: string; title: string; count?: number } = $props();
+  import type { Snippet } from 'svelte';
+
+  let { eyebrow, title, count, actions }: {
+    eyebrow: string;
+    title: string;
+    count?: number;
+    actions?: Snippet;
+  } = $props();
 </script>
 
 <header>
-  <span class="eyebrow">{eyebrow}</span>
-  <h1>{title}</h1>
-  {#if count !== undefined}<p>{count} {count === 1 ? 'title' : 'titles'}</p>{/if}
+  <div class="text">
+    <span class="eyebrow">{eyebrow}</span>
+    <h1>{title}</h1>
+    {#if count !== undefined}<p>{count} {count === 1 ? 'title' : 'titles'}</p>{/if}
+  </div>
+  {#if actions}<div class="actions">{@render actions()}</div>{/if}
 </header>
 
 <style>
-  header { margin-bottom: 28px; }
+  header {
+    margin-bottom: 28px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
   .eyebrow {
     display: inline-block;
     font-size: 0.75rem;
@@ -21,4 +37,5 @@
   }
   h1 { font-size: 2.3rem; font-weight: 800; letter-spacing: -0.04em; }
   p { color: var(--text-dim); margin-top: 6px; font-size: 0.92rem; }
+  .actions { flex-shrink: 0; }
 </style>

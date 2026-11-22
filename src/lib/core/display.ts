@@ -28,6 +28,14 @@ export function pillsFor(m: Media): string[] {
   return out;
 }
 
+// Wider rows (trending list): also shows how many episodes / chapters
+export function pillsFull(m: Media): string[] {
+  const out = pillsFor(m).filter((p) => !p.startsWith('★'));
+  if (m.episodeCount) out.push(`${m.episodeCount} ${m.kind === 'anime' ? 'ep' : 'ch'}`);
+  if (m.score) out.push(`★ ${m.score}`);
+  return out;
+}
+
 export function dotFor(m: Media): 'green' | 'blue' | 'orange' | undefined {
   if (m.status === 'releasing') return 'green';
   if (m.status === 'finished') return 'blue';

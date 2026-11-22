@@ -1,8 +1,6 @@
 <script lang="ts">
-  import AnimatedBackground from '$lib/components/AnimatedBackground.svelte';
 </script>
 
-<AnimatedBackground />
 
 <div class="home">
   <header>
@@ -182,7 +180,7 @@
     padding: 36px;
     border-radius: 24px;
     border: 1px solid var(--border);
-    background: linear-gradient(160deg, var(--tint), transparent 55%), var(--surface);
+    background: linear-gradient(160deg, var(--tint), transparent 55%), rgba(10, 16, 32, 0.4);    
     color: inherit;
     text-decoration: none;
     display: flex;
@@ -210,10 +208,10 @@
   }
   .art { width: 100px; height: 100px; }
 
-  .text h2 { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.025em; }
+  .text h2 {  color: #ffffff; font-size: 2rem; font-weight: 700; letter-spacing: -0.0025em; }
   .text p { color: var(--text-dim); margin-top: 6px; font-size: 0.95rem; }
 
-  .tags { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags { list-style: none; padding: 0; margin: 18px 0 18px; display: flex; flex-wrap: wrap; gap: 9px; }
   .tags li {
     padding: 5px 12px;
     border-radius: 999px;

@@ -32,6 +32,14 @@
     </span>
     <input type="checkbox" bind:checked={$settings.showAdult} />
   </label>
+
+  <label class="field">
+    <span class="label">
+      <strong>Hide mature content</strong>
+      <small>Also hide Ecchi titles, which AniList does not mark as 18+.</small>
+    </span>
+    <input type="checkbox" bind:checked={$settings.hideMature} />
+  </label>
     <div class="field">
     <span class="label">
       <strong>Saved data</strong>

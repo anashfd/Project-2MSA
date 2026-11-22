@@ -70,6 +70,11 @@ const SORTS: Record<SortMode, string> = {
   match: 'SEARCH_MATCH',
 };
 
+// Genres AniList does not flag as 18+ but that count as mature content
+const MATURE_GENRES = ['Ecchi', 'Hentai'];
+const isMature = (genres: string[] | null | undefined) =>
+  !!genres?.some((g) => MATURE_GENRES.includes(g));
+
 // How long saved answers stay fresh / may still be shown while refreshing
 const MIN = 60 * 1000;
 const HOUR = 60 * MIN;
@@ -113,11 +118,13 @@ const cache = new Map<string, Media>();
 
 function slotsToMedia(slots: Slot[], dedupe: boolean): Media[] {
   const showAdult = get(settings).showAdult;
+  const hideMature = get(settings).hideMature;
   const seen = new Set<number>();
   const out: Media[] = [];
   for (const s of slots) {
     if (!s.media) continue;
     if (s.media.isAdult && !showAdult) continue;
+    if (hideMature && isMature(s.media.genres)) continue;
     if (dedupe) {
       if (seen.has(s.media.id)) continue;
       seen.add(s.media.id);
@@ -172,6 +179,7 @@ export const anilistRepository: MediaRepository = {
             season: type === 'ANIME' ? opts?.season?.toUpperCase() : undefined,
             seasonYear: type === 'ANIME' ? opts?.seasonYear : undefined,
             genre: opts?.genre || undefined,
+            genreNotIn: get(settings).hideMature ? MATURE_GENRES : undefined,
             startLike: opts?.year ? `${opts.year}%` : undefined,
           },
           search ? SEARCH_CACHE : BROWSE_CACHE

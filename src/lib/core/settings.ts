@@ -5,10 +5,11 @@ export type TitleLanguage = 'romaji' | 'english' | 'native';
 export interface Settings {
   titleLanguage: TitleLanguage;
   showAdult: boolean;
+  hideMature: boolean;
 }
 
 const KEY = '2msa-settings';
-const defaults: Settings = { titleLanguage: 'romaji', showAdult: false };
+const defaults: Settings = { titleLanguage: 'romaji', showAdult: false, hideMature: true };
 
 function load(): Settings {
   try {

@@ -6,12 +6,12 @@
   --text: #f3f5fa;
   --text-dim: #8a96ad;
 
-  --blue: #4f8cff;
+  --blue: #0059ff;
   --blue-soft: #dbe8ff;
   --blue-tint: rgba(79, 140, 255, 0.1);
   --blue-line: rgba(79, 140, 255, 0.32);
 
-  --orange: #ff8a3d;
+  --orange: #c45d19;
   --orange-soft: #ffe6d2;
   --orange-tint: rgba(255, 138, 61, 0.1);
   --orange-line: rgba(255, 138, 61, 0.32);
@@ -24,8 +24,7 @@
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: "Inter", system-ui, "Segoe UI", sans-serif;
-  letter-spacing: -0.01em;
+  font-family: 'Plus Jakarta Sans Variable', system-ui, 'Segoe UI', sans-serif;  letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
 }
 
