@@ -1,11 +1,11 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import PageHeader from '$lib/components/PageHeader.svelte';
-  import MediaBrowser from '$lib/components/MediaBrowser.svelte';
-  import TrendingList from '$lib/components/TrendingList.svelte';
-  import ScheduleModal from '$lib/components/ScheduleModal.svelte';
-  import { repository } from '$lib/core/repository';
-  import { MEDIA_TYPES } from '$lib/core/display';
+  import PageHeader from '#lib/components/PageHeader.svelte';
+  import MediaBrowser from '#lib/components/MediaBrowser.svelte';
+  import TrendingList from '#lib/components/TrendingList.svelte';
+  import ScheduleModal from '#lib/components/ScheduleModal.svelte';
+  import { repository } from '#lib/core/repository.ts';
+  import { MEDIA_TYPES } from '#lib/core/display.ts';
 
   let type = $derived(page.params.type ?? 'anime');
   let cfg = $derived(MEDIA_TYPES[type] ?? MEDIA_TYPES.anime);

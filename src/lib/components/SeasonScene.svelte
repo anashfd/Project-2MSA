@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Season } from '$lib/theme/timeSeason';
+  import type { Season } from '#lib/theme/timeSeason.ts';
   let { season }: { season: Season } = $props();
 </script>
 

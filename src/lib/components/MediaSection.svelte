@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import MediaCard from '$lib/components/MediaCard.svelte';
-  import { pillsFor, dotFor, countLabel, ago } from '$lib/core/display';
-  import type { Media } from '$lib/core/types';
+  import MediaCard from '#lib/components/MediaCard.svelte';
+  import { pillsFor, dotFor, countLabel, ago } from '#lib/core/display.ts';
+  import type { Media } from '#lib/core/types.ts';
 
   let { title, hint, load }: {
     title: string;

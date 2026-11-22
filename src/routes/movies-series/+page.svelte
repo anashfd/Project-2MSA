@@ -1,7 +1,7 @@
 <script lang="ts">
-  import MediaCard from '$lib/components/MediaCard.svelte';
-  import PageHeader from '$lib/components/PageHeader.svelte';
-  import FilterPills from '$lib/components/FilterPills.svelte';
+  import MediaCard from '#lib/components/MediaCard.svelte';
+  import PageHeader from '#lib/components/PageHeader.svelte';
+  import FilterPills from '#lib/components/FilterPills.svelte';
 
   const filters = ['All', 'Movies', 'Series'];
   let active = $state('All');

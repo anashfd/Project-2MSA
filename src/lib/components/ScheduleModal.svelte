@@ -1,7 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { repository } from '$lib/core/repository';
-  import type { Media } from '$lib/core/types';
+  import { repository } from '#lib/core/repository.ts';
+  import type { Media } from '#lib/core/types.ts';
 
   let { open = $bindable(false) }: { open?: boolean } = $props();
 

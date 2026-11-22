@@ -1,5 +1,5 @@
 <script lang="ts">
-  import SectionShell from '$lib/components/SectionShell.svelte';
+  import SectionShell from '#lib/components/SectionShell.svelte';
   let { children } = $props();
 
   const items = [

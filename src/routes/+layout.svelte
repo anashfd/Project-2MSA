@@ -1,7 +1,7 @@
 <script lang="ts">
   import '../app.css';
   import { page } from '$app/state';
-  import SeasonalBackground from '$lib/components/SeasonalBackground.svelte';
+  import SeasonalBackground from '#lib/components/SeasonalBackground.svelte';
 
   let { children } = $props();
 </script>

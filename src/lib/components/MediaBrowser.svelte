@@ -1,10 +1,10 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import MediaCard from '$lib/components/MediaCard.svelte';
-  import { repository } from '$lib/core/repository';
-  import { MEDIA_TYPES, pillsFor, dotFor, countLabel, ago } from '$lib/core/display';
-  import { currentSeason } from '$lib/core/season';
-  import type { Media } from '$lib/core/types';
+  import MediaCard from '#lib/components/MediaCard.svelte';
+  import { repository } from '#lib/core/repository.ts';
+  import { MEDIA_TYPES, pillsFor, dotFor, countLabel, ago } from '#lib/core/display.ts';
+  import { currentSeason } from '#lib/core/season.ts';
+  import type { Media } from '#lib/core/types.ts';
 
   let { type }: { type: string } = $props();
 

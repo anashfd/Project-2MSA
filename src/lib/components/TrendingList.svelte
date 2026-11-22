@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { pillsFull, dotFor } from '$lib/core/display';
-  import type { Media } from '$lib/core/types';
+  import { pillsFull, dotFor } from '#lib/core/display.ts';
+  import type { Media } from '#lib/core/types.ts';
 
   let { title, load }: { title: string; load: () => Promise<Media[]> } = $props();
 

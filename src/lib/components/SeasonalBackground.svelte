@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getSeason, getPhase, SOUTHERN_HEMISPHERE, type Season } from '$lib/theme/timeSeason';
+  import { getSeason, getPhase, SOUTHERN_HEMISPHERE, type Season } from '#lib/theme/timeSeason.ts';
   import SeasonScene from './SeasonScene.svelte';
 
   let { calm = false }: { calm?: boolean } = $props();

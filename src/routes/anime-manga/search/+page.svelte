@@ -1,11 +1,11 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import PageHeader from '$lib/components/PageHeader.svelte';
-  import FilterPills from '$lib/components/FilterPills.svelte';
-  import MediaCard from '$lib/components/MediaCard.svelte';
-  import { repository } from '$lib/core/repository';
-  import { MEDIA_TYPES, pillsFor, dotFor, countLabel } from '$lib/core/display';
-  import type { Media, SortMode } from '$lib/core/types';
+  import PageHeader from '#lib/components/PageHeader.svelte';
+  import FilterPills from '#lib/components/FilterPills.svelte';
+  import MediaCard from '#lib/components/MediaCard.svelte';
+  import { repository } from '#lib/core/repository.ts';
+  import { MEDIA_TYPES, pillsFor, dotFor, countLabel } from '#lib/core/display.ts';
+  import type { Media, SortMode } from '#lib/core/types.ts';
 
   const PER_PAGE = 30;
   const types = ['Anime', 'Manga', 'Manhwa', 'Manhua'];
