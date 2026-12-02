@@ -1,22 +1,22 @@
 <script lang="ts">
   import { getSeason, getPhase, SOUTHERN_HEMISPHERE, type Season } from '#lib/theme/timeSeason.ts';
   import SeasonScene from './SeasonScene.svelte';
+  import { scene as shared } from '#lib/theme/sceneState.svelte.ts';
 
-  let { calm = false }: { calm?: boolean } = $props();
+  // strip = a copy of just the top bar's slice of the sky. It sits above the page content and
+  // below the (transparent) top bar, so scrolled content is hidden behind the bar but the bar
+  // still looks transparent. Time, season and dev overrides come from the shared state.
+  let { calm = false, strip = false }: { calm?: boolean; strip?: boolean } = $props();
 
-  let now = $state(new Date());
   $effect(() => {
-    const id = setInterval(() => (now = new Date()), 60_000);
+    if (strip) return; // only the main background keeps the clock ticking
+    const id = setInterval(() => (shared.now = new Date()), 60_000);
     return () => clearInterval(id);
   });
 
-  // dev preview overrides
-  let seasonOverride = $state<'' | Season>('');
-  let manualTime = $state(false);
-  let manualHour = $state(12);
-
-  const hour = $derived(manualTime ? manualHour : now.getHours() + now.getMinutes() / 60);
-  const season = $derived<Season>(seasonOverride || getSeason(now, SOUTHERN_HEMISPHERE));
+  const now = $derived(shared.now);
+  const hour = $derived(shared.manualTime ? shared.manualHour : now.getHours() + now.getMinutes() / 60);
+  const season = $derived<Season>(shared.seasonOverride || getSeason(now, SOUTHERN_HEMISPHERE));
   const phase = $derived(getPhase(hour));
 
   // sun and moon follow a simple arc
@@ -31,7 +31,7 @@
   const fmt = (h: number) => `${Math.floor(h)}:${h % 1 ? '30' : '00'}`;
 </script>
 
-<div class="scene" class:calm data-phase={phase} data-season={season} aria-hidden="true">
+<div class="scene" class:calm class:strip data-phase={phase} data-season={season} aria-hidden="true">
   <div class="world">
     <div class="sky dawn" class:on={phase === 'dawn'}></div>
     <div class="sky day" class:on={phase === 'day'}></div>
@@ -43,18 +43,18 @@
     <div class="sun" class:on={sunVisible} style="left:{sunPos.x}%; top:{sunPos.y}%"></div>
     <div class="moon" class:on={moonVisible} style="left:{moonPos.x}%; top:{moonPos.y}%"><span></span></div>
 
-    <div class="land"><SeasonScene {season} /></div>
+    {#if !strip}<div class="land"><SeasonScene {season} /></div>{/if}
   </div>
 
   <div class="shade"></div>
   <div class="dim" class:on={calm}></div>
 </div>
 
-{#if import.meta.env.DEV}
+{#if import.meta.env.DEV && !strip}
   <div class="dev">
     <label>
       Season
-      <select bind:value={seasonOverride}>
+      <select bind:value={shared.seasonOverride}>
         <option value="">auto</option>
         <option value="spring">spring</option>
         <option value="summer">summer</option>
@@ -63,10 +63,10 @@
       </select>
     </label>
     <label>
-      <input type="checkbox" bind:checked={manualTime} />
+      <input type="checkbox" bind:checked={shared.manualTime} />
       Time {fmt(hour)}
     </label>
-    <input type="range" min="0" max="23.5" step="0.5" bind:value={manualHour} disabled={!manualTime} />
+    <input type="range" min="0" max="23.5" step="0.5" bind:value={shared.manualHour} disabled={!shared.manualTime} />
   </div>
 {/if}
 
@@ -88,6 +88,11 @@
     --glow-b: rgba(255, 190, 90, 0.22);
   }
   .scene > *, .world > * { position: absolute; }
+
+  /* top bar slice: only the first 64px, but laid out like the full-screen scene so it lines up */
+  .scene.strip { z-index: 10; bottom: auto; height: 64px; }
+  .scene.strip .world,
+  .scene.strip .shade { bottom: auto; height: 100vh; }
 
   .world {
   inset: 0;
