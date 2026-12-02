@@ -180,7 +180,7 @@
     padding: 36px;
     border-radius: 24px;
     border: 1px solid var(--border);
-    background: linear-gradient(160deg, var(--tint), transparent 55%), rgba(10, 16, 32, 0.4);    
+    background: linear-gradient(160deg, var(--tint), transparent 55%), var(--panel);    
     color: inherit;
     text-decoration: none;
     display: flex;

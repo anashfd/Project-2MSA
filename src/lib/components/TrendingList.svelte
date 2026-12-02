@@ -63,16 +63,18 @@
 <style>
   .panel {
     position: sticky;
-    top: 24px;
-    max-height: calc(100vh - 48px);
+    top: 88px;
+    max-height: calc(100vh - 112px);
     overflow-y: auto;
-    scrollbar-width: none;
+    padding-right: 8px;
+    /* nudge the whole list to the right; uses the app's normal scrollbar (app.css) */
+    margin-left: 20px;
+    margin-right: -20px;
   }
-  .panel::-webkit-scrollbar { display: none; }
 
   h2 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 14px; }
 
-  ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px;}
 
   li {
     position: relative;
@@ -82,7 +84,7 @@
     padding: 8px;
     border: 1px solid var(--border);
     border-radius: 14px;
-    background: rgba(10, 16, 32, 0.5);
+    background: var(--panel);
     overflow: hidden;
     cursor: pointer;
     transition: border-color 0.2s;
@@ -157,7 +159,7 @@
     padding: 8px 20px;
     border-radius: var(--radius);
     border: 1px solid var(--border);
-    background: var(--surface);
+    background: var(--panel);
   }
 
   .sk {
@@ -176,6 +178,6 @@
   @keyframes shimmer { to { background-position: -200% 0; } }
 
   @media (max-width: 1180px) {
-    .panel { position: static; max-height: none; overflow: visible; }
+    .panel { position: static; max-height: none; overflow: visible; margin: 0; padding-right: 0; }
   }
 </style>

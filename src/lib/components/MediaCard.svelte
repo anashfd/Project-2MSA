@@ -62,7 +62,7 @@
     position: relative;
   }
   .card:hover .poster {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
     border-color: var(--line);
     box-shadow: 0 22px 40px -24px rgba(0, 0, 0, 0.9);
   }
@@ -96,7 +96,7 @@
   padding: 3px 8px;
   border-radius: 999px;
   background: var(--accent);
-  color: #0a1020;
+  color: var(--bg);
   font-size: 0.7rem;
   font-weight: 700;
   }

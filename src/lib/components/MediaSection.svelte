@@ -129,7 +129,7 @@
     padding: 8px 20px;
     border-radius: var(--radius);
     border: 1px solid var(--border);
-    background: var(--surface);
+    background: var(--panel);
   }
     .sk {
     border-radius: 10px;
