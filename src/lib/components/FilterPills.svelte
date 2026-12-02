@@ -1,5 +1,9 @@
 <script lang="ts">
-  let { options, value = $bindable() }: { options: string[]; value: string } = $props();
+  let { options, value = $bindable(), onchange }: {
+    options: string[];
+    value: string;
+    onchange?: (value: string) => void;
+  } = $props();
 </script>
 
 <div class="pills" role="tablist">
@@ -8,7 +12,10 @@
       role="tab"
       aria-selected={value === o}
       class:on={value === o}
-      onclick={() => (value = o)}
+      onclick={() => {
+        value = o;
+        onchange?.(o);
+      }}
     >
       {o}
     </button>

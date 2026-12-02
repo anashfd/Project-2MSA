@@ -1,6 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import MediaCard from '#lib/components/MediaCard.svelte';
+  import FilterPills from '#lib/components/FilterPills.svelte';
   import { repository } from '#lib/core/repository.ts';
   import { MEDIA_TYPES, pillsFor, dotFor, countLabel, ago } from '#lib/core/display.ts';
   import { currentSeason } from '#lib/core/season.ts';
@@ -27,6 +28,7 @@
   let loading = $state(true);
   let error = $state('');
   let hasNext = $state(false);
+  let knownLast = $state(1); // highest page we know exists (grows as you page forward)
   let requestId = 0;
 
   function request(t: TabId, n: number): Promise<Media[]> {
@@ -66,6 +68,7 @@
       // latest-episode pages are de-duplicated, so they can come back shorter than a full page
       const latest = cfg.kind === 'anime' && t === 'newest';
       hasNext = list.length > 0 && (latest || list.length >= PER_PAGE);
+      knownLast = hasNext ? Math.max(knownLast, n + 1) : n;
     } catch (e) {
       if (mine !== requestId) return;
       error = e instanceof Error ? e.message : 'Failed to load';
@@ -80,37 +83,42 @@
     untrack(() => load(t, n));
   });
 
-  function selectTab(id: TabId) {
-    tab = id;
+  const labels = TABS.map((t) => t.label);
+  const tabLabel = $derived(TABS.find((t) => t.id === tab)?.label ?? labels[0]);
+
+  function selectTab(label: string) {
+    const next = TABS.find((t) => t.label === label);
+    if (!next) return;
+    tab = next.id;
     pageNo = 1;
+    knownLast = 1;
   }
 
+  // 1 … 4 [5] 6 … 9 style list (the API doesn't tell us the total, so it grows as you go)
+  const pageItems = $derived.by(() => {
+    const last = Math.max(knownLast, pageNo);
+    const nums = new Set<number>([1, last]);
+    for (let i = pageNo - 1; i <= pageNo + 1; i++) if (i >= 1 && i <= last) nums.add(i);
+    const sorted = [...nums].sort((a, b) => a - b);
+    const out: (number | 'gap')[] = [];
+    sorted.forEach((n, i) => {
+      const prev = sorted[i - 1];
+      if (prev !== undefined && n - prev === 2) out.push(prev + 1);
+      else if (prev !== undefined && n - prev > 2) out.push('gap');
+      out.push(n);
+    });
+    return out;
+  });
+
   function go(n: number) {
+    if (n === pageNo || n < 1) return;
     pageNo = n;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 </script>
 
 <section>
-  <div class="bar">
-    <div class="seg" role="tablist">
-      {#each TABS as t (t.id)}
-        <button role="tab" aria-selected={tab === t.id} class:on={tab === t.id} onclick={() => selectTab(t.id)}>
-          {t.label}
-        </button>
-      {/each}
-    </div>
-
-    <div class="seg pager">
-      <button aria-label="Previous page" disabled={pageNo === 1 || loading} onclick={() => go(pageNo - 1)}>
-        <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></svg>
-      </button>
-      <span class="num">{pageNo}</span>
-      <button aria-label="Next page" disabled={!hasNext || loading} onclick={() => go(pageNo + 1)}>
-        <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></svg>
-      </button>
-    </div>
-  </div>
+  <FilterPills options={labels} value={tabLabel} onchange={selectTab} />
 
   {#if loading}
     <div class="grid">
@@ -141,44 +149,65 @@
       {/each}
     </div>
   {/if}
+
+  {#if !error}
+    <nav class="pager" aria-label="Pagination">
+      <button class="pg arrow" aria-label="Previous page" disabled={pageNo === 1 || loading} onclick={() => go(pageNo - 1)}>
+        <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></svg>
+      </button>
+      {#each pageItems as p, i (p === 'gap' ? `gap${i}` : p)}
+        {#if p === 'gap'}
+          <span class="gap" aria-hidden="true">…</span>
+        {:else}
+          <button
+            class="pg"
+            class:on={p === pageNo}
+            aria-label={`Page ${p}`}
+            aria-current={p === pageNo ? 'page' : undefined}
+            onclick={() => !loading && go(p)}
+          >
+            {p}
+          </button>
+        {/if}
+      {/each}
+      <button class="pg arrow" aria-label="Next page" disabled={!hasNext || loading} onclick={() => go(pageNo + 1)}>
+        <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></svg>
+      </button>
+    </nav>
+  {/if}
 </section>
 
 <style>
   section { min-width: 0; }
 
-  .bar {
+  .pager {
     display: flex;
+    justify-content: center;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
     flex-wrap: wrap;
-    margin-bottom: 22px;
+    gap: 6px;
+    margin-top: 36px;
   }
-
-  .seg {
-    display: flex;
-    align-items: stretch;
+  .pg {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 12px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
     border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    background: rgba(10, 16, 32, 0.5);
-  }
-  .seg button {
-    padding: 12px 20px;
-    font-size: 0.78rem;
+    background: var(--panel);
+    color: var(--text-dim);
+    font-size: 0.85rem;
     font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--text);
-    transition: background 0.2s, color 0.2s;
+    font-variant-numeric: tabular-nums;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
   }
-  .seg button + button { border-left: 1px solid var(--border); }
-  .seg button:hover { background: rgba(255, 255, 255, 0.04); }
-  .seg button.on { background: var(--tint); color: var(--soft); }
-
-  .pager button { padding: 0; width: 42px; display: grid; place-items: center; }
-  .pager button:disabled { opacity: 0.35; cursor: default; background: none; }
-  .pager svg {
+  .pg:hover:not(:disabled):not(.on) { color: var(--text); border-color: var(--line); }
+  .pg.on { background: var(--tint); border-color: var(--line); color: var(--soft); cursor: default; }
+  .pg:disabled { opacity: 0.35; cursor: not-allowed; }
+  .pg.arrow { padding: 0; width: 38px; }
+  .pg svg {
     width: 16px;
     height: 16px;
     fill: none;
@@ -187,15 +216,7 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  .num {
-    min-width: 52px;
-    display: grid;
-    place-items: center;
-    color: var(--text-dim);
-    font-size: 0.85rem;
-    border-left: 1px solid var(--border);
-    border-right: 1px solid var(--border);
-  }
+  .gap { min-width: 24px; text-align: center; color: var(--text-dim); user-select: none; }
 
   .grid {
     display: grid;
@@ -208,7 +229,7 @@
     padding: 8px 20px;
     border-radius: var(--radius);
     border: 1px solid var(--border);
-    background: var(--surface);
+    background: var(--panel);
   }
 
   .sk {
