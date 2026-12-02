@@ -4,11 +4,22 @@
 
   type Link = { href: string; label: string; img?: string; exact?: boolean };
 
-  let { title, links = [], searchHref, searchPlaceholder = 'Search' }: {
-    title: string;
+  let {
+    links = [],
+    searchHref,
+    searchPlaceholder = 'Search',
+    sidebarOpen = true,
+    canGoBack = true,
+    ontoggle,
+    onback
+  }: {
     links?: Link[];
     searchHref?: string;
     searchPlaceholder?: string;
+    sidebarOpen?: boolean;
+    canGoBack?: boolean;
+    ontoggle?: () => void;
+    onback?: () => void;
   } = $props();
 
   let q = $state('');
@@ -28,16 +39,18 @@
 
 <header class="bar">
   <div class="left">
+    <button class="icon" aria-label="Toggle sidebar" aria-expanded={sidebarOpen} title="Toggle sidebar" onclick={ontoggle}>
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+    </button>
+    <button class="icon" aria-label="Previous page" title="Previous page" disabled={!canGoBack} onclick={onback}>
+      <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></svg>
+    </button>
     <a class="brand" href="/" aria-label="Home">
       <span class="n">2</span><span class="m">M</span><span class="s">S</span><span class="a">A</span>
     </a>
-    <a class="section" href="/" title="Switch section">
-      <svg viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7" /></svg>
-      {title}
-    </a>
   </div>
 
-  <nav>
+  <nav class:spread={links.length > 1}>
     {#each links as l (l.href)}
       <a href={l.href} class:active={isActive(l)}>
         <!-- CUSTOM ICON GOES HERE: set img on the link in the layout file, or put your own <svg> here -->
@@ -64,12 +77,37 @@
     display: flex;
     align-items: center;
     gap: 28px;
-    padding: 0 32px;
-    background: rgba(10, 16, 32, 0.88);
+    /* left padding 12px puts the menu button's icon over the sidebar icon rail */
+    padding: 0 32px 0 12px;
     border-bottom: 1px solid var(--border);
   }
 
-  .left { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+  .left { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+  .icon {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .icon:hover:not(:disabled) { color: var(--text); background: rgba(255, 255, 255, 0.07); }
+  .icon:disabled { opacity: 0.35; cursor: default; }
+  .icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
 
   .brand {
     display: inline-flex;
@@ -90,34 +128,12 @@
   .s { color: var(--orange); }
   .a { color: var(--blue); }
 
-  .section {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 12px;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    background: var(--tint);
-    color: var(--soft);
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: transform 0.2s;
-  }
-  .section:hover { transform: translateY(-1px); }
-  .section svg {
-    width: 15px;
-    height: 15px;
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
 
   nav { display: flex; gap: 4px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
   nav::-webkit-scrollbar { display: none; }
+  /* several links: spread them evenly over ~80% of the bar */
+  nav.spread { flex: 0 1 80%; margin: 0 auto; }
+  nav.spread a { flex: 1; justify-content: center; }
   nav a {
     position: relative;
     display: inline-flex;
