@@ -1,7 +1,7 @@
 <script lang="ts">
   import MediaCard from '#lib/components/MediaCard.svelte';
-  import PageHeader from '#lib/components/PageHeader.svelte';
   import FilterPills from '#lib/components/FilterPills.svelte';
+  import PageHeader from '#lib/components/PageHeader.svelte';
 
   const filters = ['All', 'Movies', 'Series'];
   let active = $state('All');
@@ -15,7 +15,7 @@
   let visible = $derived(active === 'All' ? items : items.filter((i) => i.kind === active));
 </script>
 
-<PageHeader eyebrow="Movies & Series" title="Discover" count={visible.length} />
+<PageHeader title="Discover" count={visible.length} />
 <FilterPills options={filters} bind:value={active} />
 
 <div class="grid">

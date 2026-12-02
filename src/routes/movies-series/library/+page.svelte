@@ -2,7 +2,7 @@
   import PageHeader from '#lib/components/PageHeader.svelte';
 </script>
 
-<PageHeader eyebrow="Anime & Manga" title="My Library" />
+<PageHeader title="My Library" />
 
 <div class="empty">
   <h2>Nothing here yet</h2>
@@ -12,7 +12,7 @@
 <style>
   .empty {
     border: 1px dashed var(--line);
-    background: var(--tint);
+    background: var(--panel);
     border-radius: 20px;
     padding: 56px 32px;
     text-align: center;

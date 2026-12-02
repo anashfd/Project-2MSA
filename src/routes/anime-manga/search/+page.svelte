@@ -1,8 +1,9 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import PageHeader from '#lib/components/PageHeader.svelte';
   import FilterPills from '#lib/components/FilterPills.svelte';
   import MediaCard from '#lib/components/MediaCard.svelte';
+  import PageHeader from '#lib/components/PageHeader.svelte';
+  import Dropdown from '#lib/components/Dropdown.svelte';
   import { repository } from '#lib/core/repository.ts';
   import { MEDIA_TYPES, pillsFor, dotFor, countLabel } from '#lib/core/display.ts';
   import type { Media, SortMode } from '#lib/core/types.ts';
@@ -86,47 +87,47 @@
     void [debounced, type, genre, year, status, sort];
     untrack(() => load(true));
   });
+
+  const any = { value: '', label: 'Any' };
+  const genreOptions = [any, ...genres.map((g) => ({ value: g, label: g }))];
+  const yearOptions = [any, ...years.map((y) => ({ value: String(y), label: String(y) }))];
+  const statusOptions = [
+    any,
+    { value: 'releasing', label: 'Releasing' },
+    { value: 'finished', label: 'Finished' },
+    { value: 'upcoming', label: 'Upcoming' }
+  ];
+  const sortOptions: { value: SortMode; label: string }[] = [
+    { value: 'popular', label: 'Popular' },
+    { value: 'trending', label: 'Trending' },
+    { value: 'newest', label: 'Newest' },
+    { value: 'score', label: 'Top rated' },
+    { value: 'match', label: 'Best match' }
+  ];
 </script>
 
-<PageHeader eyebrow="Anime & Manga" title="Search" />
+<PageHeader title="Search" />
 
 <input class="search" type="search" placeholder="Search titles…" bind:value={query} />
 <FilterPills options={types} bind:value={type} />
 
 <div class="filters">
-  <label>
-    Genre
-    <select bind:value={genre}>
-      <option value="">Any</option>
-      {#each genres as g}<option value={g}>{g}</option>{/each}
-    </select>
-  </label>
-  <label>
-    Year
-    <select bind:value={year}>
-      <option value="">Any</option>
-      {#each years as y}<option value={String(y)}>{y}</option>{/each}
-    </select>
-  </label>
-  <label>
-    Status
-    <select bind:value={status}>
-      <option value="">Any</option>
-      <option value="releasing">Releasing</option>
-      <option value="finished">Finished</option>
-      <option value="upcoming">Upcoming</option>
-    </select>
-  </label>
-  <label>
-    Sort
-    <select bind:value={sort}>
-      <option value="popular">Popular</option>
-      <option value="trending">Trending</option>
-      <option value="newest">Newest</option>
-      <option value="score">Top rated</option>
-      <option value="match">Best match</option>
-    </select>
-  </label>
+  <div class="field">
+    <span>Genre</span>
+    <Dropdown label="Genre" options={genreOptions} bind:value={genre} />
+  </div>
+  <div class="field">
+    <span>Year</span>
+    <Dropdown label="Year" options={yearOptions} bind:value={year} />
+  </div>
+  <div class="field">
+    <span>Status</span>
+    <Dropdown label="Status" options={statusOptions} bind:value={status} />
+  </div>
+  <div class="field">
+    <span>Sort</span>
+    <Dropdown label="Sort" options={sortOptions} bind:value={sort} />
+  </div>
 </div>
 
 <div class="grid" class:dim={loading}>
@@ -159,14 +160,15 @@
     margin-bottom: 18px;
     border-radius: var(--radius);
     border: 1px solid var(--border);
-    background: var(--surface);
+    background: var(--panel);
     color: inherit;
     font: inherit;
   }
   .search:focus { outline: none; border-color: var(--line); }
+  .search::placeholder{ color: var(--text-dim) }
 
   .filters { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
-  label {
+  .field {
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -175,19 +177,6 @@
     text-transform: uppercase;
     letter-spacing: 0.08em;
   }
-  select {
-    min-width: 140px;
-    padding: 9px 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    font: inherit;
-    font-size: 0.9rem;
-    text-transform: none;
-    letter-spacing: 0;
-  }
-  option { background: var(--surface); }
 
   .grid {
     display: grid;
@@ -201,7 +190,7 @@
     padding: 10px 28px;
     border-radius: var(--radius);
     border: 1px solid var(--border);
-    background: var(--surface);
+    background: var(--panel);
     color: inherit;
     cursor: pointer;
   }

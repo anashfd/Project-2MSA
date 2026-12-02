@@ -2,7 +2,7 @@
   import type { Snippet } from 'svelte';
 
   let { eyebrow, title, count, actions }: {
-    eyebrow: string;
+    eyebrow?: string;
     title: string;
     count?: number;
     actions?: Snippet;
@@ -11,7 +11,7 @@
 
 <header>
   <div class="text">
-    <span class="eyebrow">{eyebrow}</span>
+    {#if eyebrow}<span class="eyebrow">{eyebrow}</span>{/if}
     <h1>{title}</h1>
     {#if count !== undefined}<p>{count} {count === 1 ? 'title' : 'titles'}</p>{/if}
   </div>

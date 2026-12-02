@@ -1,7 +1,14 @@
 <script lang="ts">
-  import PageHeader from '#lib/components/PageHeader.svelte';
   import { settings } from '#lib/core/settings.ts';
+  import PageHeader from '#lib/components/PageHeader.svelte';
+  import Dropdown from '#lib/components/Dropdown.svelte';
   import { clearCache } from '#lib/data/anilist/cache.ts';
+
+  const languages = [
+    { value: 'romaji' as const, label: 'Romaji' },
+    { value: 'english' as const, label: 'English' },
+    { value: 'native' as const, label: 'Native' }
+  ];
 
   let cleared = $state(false);
   function clear() {
@@ -10,20 +17,16 @@
   }
 </script>
 
-<PageHeader eyebrow="Anime & Manga" title="Settings" />
+<PageHeader title="Settings" />
 
 <div class="panel">
-  <label class="field">
+  <div class="field">
     <span class="label">
       <strong>Title language</strong>
       <small>Which title shows on cards.</small>
     </span>
-    <select bind:value={$settings.titleLanguage}>
-      <option value="romaji">Romaji</option>
-      <option value="english">English</option>
-      <option value="native">Native</option>
-    </select>
-  </label>
+    <Dropdown label="Title language" options={languages} bind:value={$settings.titleLanguage} />
+  </div>
 
   <label class="field">
     <span class="label">
@@ -56,7 +59,7 @@
     max-width: 640px;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    background: var(--surface);
+    background: var(--panel);
   }
   .field {
     display: flex;
@@ -69,22 +72,13 @@
   .field:last-child { border-bottom: 0; }
   .label { display: flex; flex-direction: column; gap: 4px; }
   .label small { color: var(--text-dim); font-size: 0.8rem; }
-  select {
-    padding: 9px 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--bg, var(--surface));
-    color: var(--text);
-    font: inherit;
-  }
-  option { background: var(--surface); }
   input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--accent); }
   .note { margin-top: 12px; font-size: 0.8rem; color: var(--text-dim); }
     button {
     padding: 9px 16px;
     border-radius: 10px;
     border: 1px solid var(--border);
-    background: transparent;
+    background: var(--panel);
     color: var(--text);
     font: inherit;
     cursor: pointer;
