@@ -36,6 +36,7 @@ export interface Media {
   title: string;
   description: string;
   coverUrl: string | null;
+  bannerUrl?: string | null;   // wide artwork, when the source has it (AniList bannerImage)
   year: number | null;
   episodeCount: number | null; // chapters for manga
   genres: string[];

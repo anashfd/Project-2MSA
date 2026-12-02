@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import PageHeader from '#lib/components/PageHeader.svelte';
+  import HeroSpotlight from '#lib/components/HeroSpotlight.svelte';
   import MediaBrowser from '#lib/components/MediaBrowser.svelte';
   import TrendingList from '#lib/components/TrendingList.svelte';
   import ScheduleModal from '#lib/components/ScheduleModal.svelte';
@@ -19,23 +19,27 @@
       releasing: true,
       origin: cfg.origin
     });
+
+  const spotlight = () => repository.spotlight?.(cfg.kind, cfg.origin) ?? Promise.resolve([]);
 </script>
 
-<PageHeader eyebrow="Anime & Manga" title={cfg.title}>
-  {#snippet actions()}
-    {#if cfg.kind === 'anime'}
-      <button class="sched" onclick={() => (scheduleOpen = true)}>
-        <svg viewBox="0 0 24 24">
-          <rect x="3" y="4" width="18" height="18" rx="2" />
-          <path d="M16 2v4M8 2v4M3 10h18" />
-        </svg>
-        Schedule
-      </button>
-    {/if}
-  {/snippet}
-</PageHeader>
+<h1 class="sr">{cfg.title}</h1>
 
 {#key type}
+  <HeroSpotlight load={spotlight}>
+    {#snippet actions()}
+      {#if cfg.kind === 'anime'}
+        <button class="sched" onclick={() => (scheduleOpen = true)}>
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path d="M16 2v4M8 2v4M3 10h18" />
+          </svg>
+          Schedule
+        </button>
+      {/if}
+    {/snippet}
+  </HeroSpotlight>
+
   <div class="layout">
     <MediaBrowser {type} />
     <TrendingList title="Trending now" load={trending} />
@@ -47,6 +51,16 @@
 {/if}
 
 <style>
+  /* page title for screen readers only; the hero carousel replaces the visible heading */
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   .layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 340px;
@@ -64,7 +78,7 @@
     padding: 10px 18px;
     border-radius: 12px;
     border: 1px solid var(--line);
-    background: var(--tint);
+    background: rgba(10, 16, 32, 0.7); /* a bit darker so it reads over the banner */
     color: var(--soft);
     font-size: 0.85rem;
     font-weight: 700;
@@ -75,7 +89,7 @@
     width: 17px;
     height: 17px;
     fill: none;
-    stroke: var(--accent);
+    stroke: var(--text-dim);
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;

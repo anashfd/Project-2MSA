@@ -1,6 +1,7 @@
 import type {
   Media,
   MediaKind,
+  MediaOrigin,
   Episode,
   BrowseOptions,
   LatestOptions,
@@ -15,6 +16,7 @@ export interface MediaRepository {
   getEpisodes(mediaId: string): Promise<Episode[]>;
   latestEpisodes?(opts?: LatestOptions): Promise<Media[]>;
   schedule?(opts: ScheduleOptions): Promise<Media[]>;
+  spotlight?(kind: MediaKind, origin?: MediaOrigin): Promise<Media[]>;
 }
 
 // Flip this while developing: 'mock' = fake data, 'live' = AniList for anime/manga
@@ -37,6 +39,7 @@ const hybridRepository: MediaRepository = {
   getEpisodes: (id) => (isAnilist(id) ? anilistRepository : mockRepository).getEpisodes(id),
   latestEpisodes: (opts) => anilistRepository.latestEpisodes?.(opts) ?? Promise.resolve([]),
   schedule: (opts) => anilistRepository.schedule?.(opts) ?? Promise.resolve([]),
+  spotlight: (kind, origin) => anilistRepository.spotlight?.(kind, origin) ?? Promise.resolve([]),
 };
 
 export const repository: MediaRepository =

@@ -58,6 +58,25 @@ export const SEARCH_MEDIA = `
   }
 `;
 
+// Trending titles with wide banner art + synopsis, for the hero carousel on the browse pages
+export const SPOTLIGHT_MEDIA = `
+  query (
+    $type: MediaType, $perPage: Int, $isAdult: Boolean, $country: CountryCode,
+    $genreNotIn: [String], $formatNot: MediaFormat
+  ) {
+    Page(page: 1, perPage: $perPage) {
+      media(
+        type: $type, sort: [TRENDING_DESC], status: RELEASING, isAdult: $isAdult,
+        countryOfOrigin: $country, genre_not_in: $genreNotIn, format_not: $formatNot
+      ) {
+        ${LIST_FIELDS}
+        bannerImage
+        description(asHtml: false)
+      }
+    }
+  }
+`;
+
 export const MEDIA_BY_ID = `
   query ($id: Int, $type: MediaType) {
     Media(id: $id, type: $type) {

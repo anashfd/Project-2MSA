@@ -19,12 +19,17 @@ const FORMAT_LABELS: Record<string, string> = {
   one_shot: 'One-shot'
 };
 
+// AniList scores are 0-100; show them out of 10 (83 -> "8.3")
+export function scoreLabel(score: number): string {
+  return (score / 10).toFixed(1);
+}
+
 export function pillsFor(m: Media): string[] {
   const out: string[] = [];
   const format = FORMAT_LABELS[m.format];
   if (format) out.push(format);
   if (m.year) out.push(String(m.year));
-  if (m.score) out.push(`★ ${m.score}`);
+  if (m.score) out.push(`★ ${scoreLabel(m.score)}`);
   return out;
 }
 
@@ -32,7 +37,26 @@ export function pillsFor(m: Media): string[] {
 export function pillsFull(m: Media): string[] {
   const out = pillsFor(m).filter((p) => !p.startsWith('★'));
   if (m.episodeCount) out.push(`${m.episodeCount} ${m.kind === 'anime' ? 'ep' : 'ch'}`);
-  if (m.score) out.push(`★ ${m.score}`);
+  if (m.score) out.push(`★ ${scoreLabel(m.score)}`);
+  return out;
+}
+
+const STATUS_LABELS: Record<string, string> = {
+  releasing: 'Releasing',
+  finished: 'Finished',
+  upcoming: 'Upcoming'
+};
+
+// Chips for the hero carousel: score, format, year, status, length
+export function heroChips(m: Media): string[] {
+  const out: string[] = [];
+  if (m.score) out.push(`★ ${scoreLabel(m.score)}`);
+  const format = FORMAT_LABELS[m.format];
+  if (format) out.push(format);
+  if (m.year) out.push(String(m.year));
+  const status = m.status && STATUS_LABELS[m.status];
+  if (status) out.push(status);
+  if (m.episodeCount) out.push(`${m.episodeCount} ${m.kind === 'anime' ? 'eps' : 'ch'}`);
   return out;
 }
 

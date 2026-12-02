@@ -11,7 +11,13 @@ import type {
 } from '../core/types';
 import { settings } from '../core/settings';
 import { anilistQuery } from './anilist/client';
-import { SEARCH_MEDIA, MEDIA_BY_ID, LATEST_EPISODES, AIRING_WINDOW } from './anilist/queries';
+import {
+  SEARCH_MEDIA,
+  MEDIA_BY_ID,
+  LATEST_EPISODES,
+  AIRING_WINDOW,
+  SPOTLIGHT_MEDIA,
+} from './anilist/queries';
 
 interface AniMedia {
   id: number;
@@ -21,6 +27,7 @@ interface AniMedia {
   title: { romaji: string | null; english: string | null; native: string | null };
   coverImage: { large: string | null; extraLarge?: string | null } | null;
   description?: string | null;
+  bannerImage?: string | null;
   episodes: number | null;
   chapters: number | null;
   averageScore: number | null;
@@ -105,6 +112,7 @@ function toMedia(m: AniMedia): Media {
     title: pickTitle(m.title),
     description: (m.description ?? '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, ''),
     coverUrl: m.coverImage?.extraLarge ?? m.coverImage?.large ?? null,
+    bannerUrl: m.bannerImage ?? null,
     year: m.seasonYear ?? m.startDate?.year ?? null,
     episodeCount: kind === 'anime' ? m.episodes : m.chapters,
     genres: m.genres ?? [],
@@ -190,6 +198,31 @@ export const anilistRepository: MediaRepository = {
     const items = results.flatMap((r) => r.Page.media.map(toMedia));
     items.forEach((m) => cache.set(m.id, m));
     return items;
+  },
+
+  async spotlight(kind, origin) {
+    if (kind !== 'anime' && kind !== 'manga') return [];
+    const type = kind.toUpperCase();
+    const data = await anilistQuery<{ Page: { media: AniMedia[] } }>(
+      SPOTLIGHT_MEDIA,
+      {
+        type,
+        perPage: 20,
+        isAdult: get(settings).showAdult ? undefined : false,
+        country: origin && origin !== 'other' ? origin.toUpperCase() : undefined,
+        genreNotIn: get(settings).hideMature ? MATURE_GENRES : undefined,
+        formatNot: type === 'MANGA' ? 'NOVEL' : undefined,
+      },
+      BROWSE_CACHE
+    );
+    const all = data.Page.media.map(toMedia);
+    all.forEach((m) => cache.set(m.id, m));
+
+    // prefer titles with real banner art; if there are too few, pad with cover-only ones
+    const withBanner = all.filter((m) => m.bannerUrl);
+    return withBanner.length >= 5
+      ? withBanner.slice(0, 8)
+      : [...withBanner, ...all.filter((m) => !m.bannerUrl)].slice(0, 6);
   },
 
   async latestEpisodes(opts) {
