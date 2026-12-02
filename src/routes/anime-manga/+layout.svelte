@@ -1,24 +1,18 @@
 <script lang="ts">
   import SectionShell from '#lib/components/SectionShell.svelte';
-  import '@fontsource-variable/plus-jakarta-sans/wght.css';
   let { children } = $props();
 
   // CUSTOM ICONS: put files in static/icons/ and set img, e.g. img: '/icons/anime.svg'
+  const topLinks = [
+    { href: '/anime-manga/anime', label: 'Anime', img: '' },
+    { href: '/anime-manga/manga', label: 'Manga', img: '' },
+    { href: '/anime-manga/manhwa', label: 'Manhwa', img: '' },
+    { href: '/anime-manga/manhua', label: 'Manhua', img: '' }
+  ];
+
   const groups = [
     {
-      label: 'Browse',
-      items: [
-        { href: '/anime-manga/anime', label: 'Anime', icon: 'blank' as const, img: '' },
-        { href: '/anime-manga/manga', label: 'Manga', icon: 'blank' as const, img: '' },
-        { href: '/anime-manga/manhwa', label: 'Manhwa', icon: 'blank' as const, img: '' },
-        { href: '/anime-manga/manhua', label: 'Manhua', icon: 'blank' as const, img: '' }
-      ]
-    },
-    {
-      label: 'Discover',
-      items: [
-        { href: '/anime-manga/search', label: 'Search', icon: 'search' as const }
-      ]
+      items: [{ href: '/anime-manga/search', label: 'Discover', icon: 'discover' as const }]
     },
     {
       label: 'You',
@@ -30,6 +24,6 @@
   ];
 </script>
 
-<SectionShell title="Anime & Manga" base="/anime-manga" theme="blue" {groups}>
+<SectionShell title="Anime & Manga" base="/anime-manga" theme="blue" {topLinks} {groups}>
   {@render children()}
 </SectionShell>

@@ -1,5 +1,6 @@
 <script lang="ts">
   import '../app.css';
+  import '@fontsource-variable/plus-jakarta-sans/wght.css';
   import { page } from '$app/state';
   import SeasonalBackground from '#lib/components/SeasonalBackground.svelte';
 
