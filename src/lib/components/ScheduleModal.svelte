@@ -129,14 +129,15 @@
 
 <style>
   dialog {
-    width: min(560px, 92vw);
-    max-height: 86vh;
+    width: min(760px, 92vw);
+    max-height: 90vh;
     padding: 0;
     border: 1px solid var(--line);
     border-radius: 20px;
     background: var(--surface);
     color: var(--text);
     overflow: hidden;
+    margin: auto;
   }
   dialog[open] { animation: pop 0.2s ease; }
   dialog::backdrop { background: rgba(5, 10, 22, 0.65); }

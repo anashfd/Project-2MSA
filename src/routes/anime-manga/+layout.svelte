@@ -24,6 +24,6 @@
   ];
 </script>
 
-<SectionShell title="Anime & Manga" base="/anime-manga" theme="blue" {topLinks} {groups}>
+<SectionShell title="Go Back" base="/anime-manga" theme="blue" {topLinks} {groups}>
   {@render children()}
 </SectionShell>
